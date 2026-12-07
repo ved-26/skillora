@@ -1,16 +1,31 @@
 services:
   - type: web
-    name: skillora-api
+    name: skillora-vedantgj-api-2026
     runtime: python
+    plan: free
     rootDir: backend
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
     envVars:
       - key: SECRET_KEY
         generateValue: true
       - key: CORS_ORIGINS
-        sync: false
+        value: https://skillora-vedantgj-web-2026.onrender.com
       - key: PYTHON_VERSION
         value: 3.11.9
       - key: ENABLE_DEMO_LOGIN
         value: "false"
+  - type: web
+    name: skillora-vedantgj-web-2026
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://skillora-vedantgj-api-2026.onrender.com
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

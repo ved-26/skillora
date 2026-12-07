@@ -68,12 +68,9 @@ Open the Vite URL shown in the terminal (usually `http://localhost:5173`). Set `
 
 ## Deployment
 
-The repository contains a Render blueprint for the API and Vercel SPA configuration for the frontend.
+The root `render.yaml` deploys both the FastAPI backend and React frontend to Render. The API uses Render's free web-service plan, and the frontend uses its free static-site hosting. The blueprint generates `SECRET_KEY`, disables demo login in production, sets the API origin for CORS, and configures React Router fallback routing.
 
-1. Deploy the `backend` directory as a Render web service using `render.yaml`.
-2. Set Render's `CORS_ORIGINS` to the deployed frontend origin. The blueprint generates `SECRET_KEY` and disables demo login in production.
-3. Deploy the `frontend` directory to Vercel and set build-time `VITE_API_URL` to the Render API origin.
-4. Test registration/login, project analysis, candidate matching, and invitations against the public URLs.
+Free Render web services spin down after 15 minutes without traffic, so the API may take about a minute to respond after idle. Their local files are ephemeral; the SQLite database can be reset when the service restarts or spins down. Use synthetic demo data for evaluation and do not rely on free-hosted local SQLite for persistent student accounts.
 
 **Live application URL:** Add the tested public URL after deployment.
 
@@ -90,5 +87,5 @@ The repository contains a Render blueprint for the API and Vercel SPA configurat
 - [ ] Keep the Campus vertical and solo participation clear in the submission.
 - [ ] Push complete source to a public GitHub repository with one branch and under 10 MB.
 - [ ] Keep `.env`, credentials, build output, node_modules, virtual environments, and databases out of Git.
-- [ ] Deploy the frontend and API, test the live workflows, and add the live URL above.
+- [ ] Deploy the Render Blueprint on free service tiers, test the live workflows, and add the live URL above.
 - [ ] Submit the public repository and tested live URL through the Hack2skill portal.

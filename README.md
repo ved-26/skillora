@@ -72,7 +72,9 @@ The root `render.yaml` deploys both the FastAPI backend and React frontend to Re
 
 Free Render web services spin down after 15 minutes without traffic, so the API may take about a minute to respond after idle. Their local files are ephemeral; the SQLite database can be reset when the service restarts or spins down. Use synthetic demo data for evaluation and do not rely on free-hosted local SQLite for persistent student accounts.
 
-**Live application URL:** Add the tested public URL after deployment.
+**Live application URL:** https://skillora-vedantgj-web-2026.onrender.com/
+
+**API and interactive docs:** https://skillora-vedantgj-api-2026.onrender.com/docs
 
 ## Assumptions and limitations
 
@@ -87,5 +89,6 @@ Free Render web services spin down after 15 minutes without traffic, so the API 
 - [ ] Keep the Campus vertical and solo participation clear in the submission.
 - [ ] Push complete source to a public GitHub repository with one branch and under 10 MB.
 - [ ] Keep `.env`, credentials, build output, node_modules, virtual environments, and databases out of Git.
-- [ ] Deploy the Render Blueprint on free service tiers, test the live workflows, and add the live URL above.
+- [x] Deploy the Render Blueprint on free service tiers and verify the public site and API health endpoint.
+- [ ] Test registration/login, project scoping, teammate matching, and invitations against the live URLs.
 - [ ] Submit the public repository and tested live URL through the Hack2skill portal.

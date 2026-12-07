@@ -13,6 +13,8 @@ Students often look for hackathon, coding-contest, and mini-project teammates on
 
 The primary users are campus students looking to start or join collaborative projects. Builders can share their skills, preferred roles, interests, project experience, GitHub profile, and weekly availability.
 
+**Target persona:** A student with a hackathon or mini-project idea who cannot find complementary builders beyond their friend group, and needs a quick way to compare skills and weekly availability before inviting teammates.
+
 ## Solution and main workflow
 
 1. Create a student profile and list skills, interests, preferred roles, and available hours.
@@ -86,9 +88,9 @@ Free Render web services spin down after 15 minutes without traffic, so the API 
 
 ## Hackathon checklist
 
-- [ ] Keep the Campus vertical and solo participation clear in the submission.
-- [ ] Push complete source to a public GitHub repository with one branch and under 10 MB.
-- [ ] Keep `.env`, credentials, build output, node_modules, virtual environments, and databases out of Git.
+- [x] State the Campus vertical, single-participant entry, problem, and target audience.
+- [x] Push complete source to a public GitHub repository with one branch and under 10 MB.
+- [x] Keep `.env`, credentials, build output, node_modules, virtual environments, and databases out of Git.
 - [x] Deploy the Render Blueprint on free service tiers and verify the public site and API health endpoint.
-- [ ] Test registration/login, project scoping, teammate matching, and invitations against the live URLs.
-- [ ] Submit the public repository and tested live URL through the Hack2skill portal.
+- [x] Smoke-check demo login, project scoping, SmartMatch, and invitation history on the live app.
+- [ ] Submit the public repository and live URL through the Hack2skill portal by 2:00 PM IST on 8 December. The latest attempt counts; there are at most two attempts.

@@ -15,7 +15,7 @@ services:
       - key: PYTHON_VERSION
         value: 3.11.9
       - key: ENABLE_DEMO_LOGIN
-        value: "false"
+        value: "true"
   - type: web
     name: skillora-vedantgj-web-2026
     runtime: static

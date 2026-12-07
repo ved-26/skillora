@@ -1,7 +1,7 @@
 # Skillora — Campus Skill-Swap & Hackathon Team Matchmaker
 
 **Chosen vertical:** Campus
-**Live application:** Not deployed yet
+**Live application:** https://skillora-vedantgj-web-2026.onrender.com/
 
 Skillora helps campus students find project and hackathon teammates with complementary skills, interests, and weekly availability. A student describes an idea; the AI Project Scoper suggests roles and skills, then SmartMatch recommends classmates who may fill the gaps.
 
@@ -68,7 +68,7 @@ Open the Vite URL shown in the terminal (usually `http://localhost:5173`). Set `
 
 ## Deployment
 
-The root `render.yaml` deploys both the FastAPI backend and React frontend to Render. The API uses Render's free web-service plan, and the frontend uses its free static-site hosting. The blueprint generates `SECRET_KEY`, disables demo login in production, sets the API origin for CORS, and configures React Router fallback routing.
+The root `render.yaml` deploys both the FastAPI backend and React frontend to Render. The API uses Render's free web-service plan, and the frontend uses its free static-site hosting. The blueprint generates `SECRET_KEY`, enables the synthetic demo login for hackathon exploration, sets the API origin for CORS, and configures React Router fallback routing.
 
 Free Render web services spin down after 15 minutes without traffic, so the API may take about a minute to respond after idle. Their local files are ephemeral; the SQLite database can be reset when the service restarts or spins down. Use synthetic demo data for evaluation and do not rely on free-hosted local SQLite for persistent student accounts.
 

@@ -1,0 +1,146 @@
+/* Match the public landing page to the authenticated dashboard's dark theme. */
+.skillora-site {
+  --ink: #f8fafc;
+  --muted: #94a3b8;
+  --paper: #0b1120;
+  --green: #17213b;
+  --orange: #a78bfa;
+  color: var(--ink);
+  background: #0b1120;
+}
+
+.skillora-site .site-nav,
+.skillora-site .site-links.is-open {
+  background: #0b1120;
+  border-color: #1e293b;
+}
+
+.skillora-site .site-logo span { color: #f8fafc !important; }
+.skillora-site .site-logo span span { color: #60a5fa !important; }
+.skillora-site .site-logo div.rounded-xl {
+  background: linear-gradient(135deg, #2563eb, #7c3aed) !important;
+  box-shadow: 0 8px 22px #4f46e533 !important;
+}
+
+.skillora-site .site-links a,
+.skillora-site .nav-login,
+.skillora-site .button-quiet { color: #cbd5e1; }
+.skillora-site .site-links a:hover,
+.skillora-site .nav-login:hover,
+.skillora-site .button-quiet:hover,
+.skillora-site .footer-links a:hover { color: #93c5fd; }
+.skillora-site .nav-join,
+.skillora-site .button-dark,
+.skillora-site .button-light {
+  color: #fff;
+  background: linear-gradient(100deg, #2563eb, #7c3aed);
+  box-shadow: 0 8px 24px #4f46e526;
+}
+.skillora-site .nav-join:hover,
+.skillora-site .button-dark:hover,
+.skillora-site .button-light:hover {
+  background: linear-gradient(100deg, #3b82f6, #8b5cf6);
+}
+.skillora-site .nav-menu { color: #cbd5e1; }
+
+.skillora-site .eyebrow { color: #a5b4fc; }
+.skillora-site .live-dot,
+.skillora-site .art-caption span { background: #60a5fa; }
+.skillora-site .live-dot { box-shadow: 0 0 0 4px #3b82f633; }
+.skillora-site .hero-copy h1,
+.skillora-site .section-heading h2,
+.skillora-site .community-top h2,
+.skillora-site .builder-section-heading h2 { color: #f8fafc; }
+.skillora-site .hero-copy h1 span,
+.skillora-site .cta-section h2 span { color: #a78bfa; }
+.skillora-site .hero-copy > p,
+.skillora-site .section-heading > p,
+.skillora-site .builder-section-heading > p { color: #a6b2c5; }
+.skillora-site .hero-proof strong { color: #e2e8f0; }
+.skillora-site .hero-proof small,
+.skillora-site .art-caption { color: #94a3b8; }
+.skillora-site .avatar-stack span,
+.skillora-site .avatar-stack i { border-color: #0b1120; }
+.skillora-site .avatar-stack i { color: #cbd5e1; background: #1e293b; }
+
+.skillora-site .hero-art:before,
+.skillora-site .match-art:before { background: #14213e; }
+.skillora-site .hero-art:after {
+  background-image: radial-gradient(#475569 1px, transparent 1px);
+  opacity: .3;
+}
+.skillora-site .orbit { border-color: #334155; }
+.skillora-site .orbit-two { border-color: #475569; }
+.skillora-site .trust-strip {
+  background: #0e1627;
+  border-color: #1e293b;
+}
+.skillora-site .trust-strip div { color: #cbd5e1; }
+.skillora-site .trust-strip svg,
+.skillora-site .step-top svg { color: #60a5fa; }
+
+.skillora-site .step-card,
+.skillora-site .feature-card,
+.skillora-site .builder-preview-card {
+  background: #111827;
+  border-color: #243149;
+  box-shadow: 0 12px 35px #02061733;
+}
+.skillora-site .step-idea,
+.skillora-site .step-scope,
+.skillora-site .step-match { background: #111827; }
+.skillora-site .step-top,
+.skillora-site .feature-card > span { color: #93a4bd; }
+.skillora-site .step-card h3,
+.skillora-site .feature-card h3,
+.skillora-site .builder-preview-content > b { color: #f1f5f9; }
+.skillora-site .step-card > p,
+.skillora-site .feature-card p,
+.skillora-site .builder-preview-content > small { color: #a3afc2; }
+.skillora-site .idea-mini,
+.skillora-site .role-pills span,
+.skillora-site .mini-match,
+.skillora-site .feature-card > div {
+  background: #172338;
+  border-color: #2b3a54;
+  color: #cbd5e1;
+  box-shadow: none;
+}
+.skillora-site .idea-mini svg,
+.skillora-site .mini-match > svg { color: #60a5fa; }
+.skillora-site .mini-match b { color: #e2e8f0; }
+.skillora-site .mini-match small { color: #94a3b8; }
+.skillora-site .text-link,
+.skillora-site .builder-browse-link {
+  color: #93c5fd;
+  border-color: #334155;
+}
+.skillora-site .community-footnote { color: #94a3b8; }
+.skillora-site .community-footnote svg { color: #60a5fa; }
+
+.skillora-site .builder-preview-art,
+.skillora-site .builder-preview-art-1,
+.skillora-site .builder-preview-art-2 {
+  background: linear-gradient(135deg, #1e293b, #263451);
+}
+.skillora-site .builder-preview-art > div { border-color: #0f172acc; }
+.skillora-site .builder-preview-art > span {
+  background: #111827e8;
+  color: #cbd5e1;
+}
+.skillora-site .builder-preview-content > div i {
+  background: #1e293b;
+  color: #c4b5fd;
+}
+.skillora-site .availability-preview { color: #a3afc2; }
+.skillora-site .cta-section {
+  background: linear-gradient(120deg, #111d37, #24184a);
+}
+.skillora-site .cta-section > .eyebrow,
+.skillora-site .cta-section > p,
+.skillora-site .cta-section > small { color: #cbd5e1; }
+.skillora-site .footer-main { border-color: #1e293b; }
+.skillora-site .footer-main p,
+.skillora-site .footer-links a,
+.skillora-site .footer-bottom { color: #94a3b8; }
+.skillora-site .footer-heart { color: #a78bfa; }

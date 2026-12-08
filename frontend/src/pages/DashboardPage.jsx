@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, FolderKanban, GitBranch, Info, Mail, Sparkles, Users } from "lucide-react";
+import { ArrowRight, CheckCircle2, FolderKanban, GitBranch, Info, Mail, Sparkles, Users } from "lucide-react";
 import Layout from "../components/Layout";
 import StatusBadge from "../components/StatusBadge";
 import { useAuth } from "../context/AuthContext";
@@ -77,6 +77,35 @@ export default function DashboardPage() {
             </span>
           </div>
         )}
+
+        {/* First-run guide */}
+        <section className="card-surface border-blue-500/30 bg-gradient-to-br from-blue-950/30 via-[#111827] to-violet-950/20 p-5" aria-labelledby="getting-started-title">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-blue-300">Your next steps</p>
+              <h3 id="getting-started-title" className="mt-1 text-lg font-bold text-white">Turn your idea into a team</h3>
+            </div>
+            <Link to="/scoper" className="btn-primary text-xs">
+              Start with AI Scoper <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+          <div className="grid gap-3 md:grid-cols-3">
+            {[
+              { n: "01", title: "Open AI Project Scoper", text: "Click AI Project Scoper in the sidebar, or use the button above.", to: "/scoper" },
+              { n: "02", title: "Describe your project", text: "Enter a title and problem description, then choose Analyze Project. Try an example if you need a starting point.", to: "/scoper" },
+              { n: "03", title: "Find your teammates", text: "Save the project to get matched with classmates who fit its roles, then invite your picks.", to: "/smartmatch" },
+            ].map((step) => (
+              <Link key={step.n} to={step.to} className="group rounded-lg border border-slate-700/80 bg-[#0B1120]/70 p-3.5 transition hover:border-blue-400/60 hover:bg-slate-900/80">
+                <div className="mb-2 flex items-center gap-2 text-blue-300">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-blue-500/15 text-[10px] font-bold">{step.n}</span>
+                  <CheckCircle2 className="h-3.5 w-3.5 opacity-70" />
+                </div>
+                <h4 className="text-sm font-semibold text-white">{step.title}</h4>
+                <p className="mt-1 text-xs leading-relaxed text-slate-400">{step.text}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
 
         {/* KPI Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

@@ -1,11 +1,11 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { AlertCircle } from "lucide-react";
+import { AlertCircle, Sparkles } from "lucide-react";
 import Logo from "../components/Logo";
 import { useAuth } from "../context/AuthContext";
 
 export default function RegisterPage() {
-  const { register } = useAuth();
+  const { register, demoLogin } = useAuth();
   const navigate = useNavigate();
   const [form, setForm] = useState({
     name: "",
@@ -17,6 +17,7 @@ export default function RegisterPage() {
   });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [demoLoading, setDemoLoading] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -33,6 +34,19 @@ export default function RegisterPage() {
       setError(err.message || "Registration failed");
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleDemoLogin = async () => {
+    setError("");
+    setDemoLoading(true);
+    try {
+      await demoLogin();
+      navigate("/dashboard");
+    } catch (err) {
+      setError(err.message || "Could not launch the demo account.");
+    } finally {
+      setDemoLoading(false);
     }
   };
 
@@ -130,6 +144,22 @@ export default function RegisterPage() {
             {loading ? "Creating account..." : "Create Account"}
           </button>
         </form>
+
+        <div className="relative mt-5 rounded-xl border border-violet-400/60 bg-gradient-to-r from-violet-500/15 via-blue-500/10 to-violet-500/15 p-3.5 shadow-[0_0_24px_rgba(139,92,246,0.14)]">
+          <span className="absolute -top-2.5 left-3 rounded-full border border-violet-300/40 bg-[#111827] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-violet-200">
+            Try Skillora now
+          </span>
+          <button
+            type="button"
+            onClick={handleDemoLogin}
+            disabled={demoLoading}
+            className="flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-blue-600 to-violet-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-950/30 transition hover:from-blue-500 hover:to-violet-500 disabled:cursor-wait disabled:opacity-70"
+          >
+            <Sparkles className="h-4 w-4" />
+            {demoLoading ? "Opening demo account..." : "Explore with the demo account"}
+          </button>
+          <p className="mt-2 text-center text-[11px] text-slate-300">Skip signup and explore the app with a sample builder profile.</p>
+        </div>
 
         <p className="mt-5 text-center text-xs text-slate-400">
           Already registered?{" "}

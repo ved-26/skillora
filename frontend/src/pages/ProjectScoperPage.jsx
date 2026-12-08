@@ -92,7 +92,10 @@ export default function ProjectScoperPage() {
                 Powered by Python TF-IDF similarity & rule-based NLP skill/role extraction.
               </p>
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="mr-1 inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-amber-300">
+                <Sparkles className="h-3.5 w-3.5" /> Try a demo
+              </span>
               {SAMPLE_PROMPTS.map((sp, i) => (
                 <button
                   key={i}
@@ -105,9 +108,11 @@ export default function ProjectScoperPage() {
                       problem_statement: sp.statement,
                     })
                   }
-                  className="text-xs px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition"
+                  className={i === 0
+                    ? "relative rounded-lg border border-violet-300/70 bg-gradient-to-r from-blue-600 to-violet-600 px-3 py-2 text-xs font-semibold text-white shadow-lg shadow-violet-950/30 ring-2 ring-violet-400/20 transition hover:from-blue-500 hover:to-violet-500"
+                    : "rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-xs text-slate-300 transition hover:bg-slate-700"}
                 >
-                  Example {i + 1}: {sp.category}
+                  {i === 0 ? "✨ Start with Example 1 · Campus Team Matchmaker" : `Example ${i + 1}: ${sp.category}`}
                 </button>
               ))}
             </div>
